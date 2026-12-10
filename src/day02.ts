@@ -116,10 +116,27 @@ export function traverseString(input: string): number {
   return pathLength;
 }
 
-export function orderInput(input: string): Map<string, number>{
-    let occurence = new Map<string, number>():
+export function orderInput(input: string): string {
+  let occurence = new Map<string, number>();
 
-    for (let ch of input){
-        
+  for (let ch of input) {
+    addToMap(occurence, ch);
+  }
+
+  let orderedInput = "";
+
+  const order = "rvbgyo";
+  for (let ch of order) {
+    const times = occurence.get(ch) ?? 0;
+
+    for (let i = 0; i < times; i++) {
+      orderedInput += ch;
     }
+  }
+
+  return orderedInput;
+}
+
+function addToMap(occurrences: Map<string, number>, l: string) {
+  occurrences.set(l, (occurrences.get(l) ?? 0) + 1);
 }
